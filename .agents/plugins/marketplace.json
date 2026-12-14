@@ -1,0 +1,20 @@
+{
+  "name": "iconscout",
+  "interface": {
+    "displayName": "IconScout"
+  },
+  "plugins": [
+    {
+      "name": "iconscout",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Design"
+    }
+  ]
+}

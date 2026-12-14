@@ -1,0 +1,45 @@
+{
+  "name": "iconscout",
+  "version": "0.1.0",
+  "description": "IconScout Icons, Illustrations, 3D Icons and Lottie Animations for coding agents. Locks a project to one contributor and style so every asset matches, rejects the wrong metaphors search ranks first, previews before downloading, embeds Lottie Animations with the right format and playback, and recolours assets in the project's brand colours. Bundles the IconScout MCP server.",
+  "author": {
+    "name": "IconScout",
+    "url": "https://iconscout.com"
+  },
+  "homepage": "https://iconscout.com/mcp",
+  "repository": "https://github.com/Iconscout/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "iconscout",
+    "icons",
+    "illustrations",
+    "3d-icons",
+    "lottie-animations",
+    "lottie",
+    "unicons",
+    "svg",
+    "design",
+    "ui",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "IconScout",
+    "shortDescription": "One consistent set of Icons, Illustrations, 3D Icons and Lottie Animations per project",
+    "longDescription": "Turns the IconScout MCP server into a workflow with taste. Lists every asset a screen needs before searching, locks the project to one contributor and style in iconscout.json, and filters every search by that lock, so results are different ideas from one set instead of one idea in many styles. Rejects app tiles, brand logos and the wrong sense of a word, previews on a contact sheet, and downloads only the approved set. Lottie Animations get a decision on whether they should move at all, the right format for where they play, and playback that respects reduced motion. Saved colour palettes put Icons, Illustrations and Lottie Animations in the project's brand colours.",
+    "developerName": "IconScout",
+    "category": "Design",
+    "websiteURL": "https://iconscout.com/mcp",
+    "privacyPolicyURL": "https://iconscout.com/legal/privacy-policy",
+    "termsOfServiceURL": "https://iconscout.com/legal/terms-of-use",
+    "brandColor": "#2479FF",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Add icons to this sidebar, one consistent IconScout set.",
+      "Put a success animation on the payment-complete screen.",
+      "Illustrate the empty states in our brand colours."
+    ]
+  }
+}

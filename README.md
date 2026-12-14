@@ -1,0 +1,147 @@
+# IconScout — Agent Skills
+
+[Agent Skills](https://agentskills.io) that give coding agents taste when they use IconScout
+Icons, Illustrations, 3D Icons and Lottie Animations. Without them, an agent asked for "icons for
+this dashboard" picks each one separately and ends up with a gear in one style, a bell in another
+and a trash can from a third set. With them, the whole project stays on **one consistent set**.
+
+Ships as a plugin that bundles the [IconScout MCP server](https://iconscout.com/mcp). Installing
+it is the whole setup: sign in to IconScout in the browser on first use.
+
+## Skills
+
+| Skill | What it does |
+|---|---|
+| `iconscout` | Lists every icon a screen needs before searching, locks the project to one contributor and style in `iconscout.json`, filters every search by that lock, rejects the wrong metaphors search ranks first, previews on a contact sheet, and downloads only the approved set. Covers Icons, Illustrations and 3D Icons. |
+| `iconscout-lottie` | Decides whether a slot should move at all, keeps one Lottie Animation set per project, picks dotLottie, JSON, GIF or MP4 for where it plays, and embeds it with reduced-motion support. |
+| `iconscout-brand` | Puts Icons, Illustrations and Lottie Animations in the project's brand colours with a saved palette, and fills gaps in a set with IconScout AI. |
+
+Ask in plain words. The skills trigger by what you ask for, so you don't need to name them.
+
+- "Add icons to this sidebar, one consistent set, 24px."
+- "Put a success animation on the payment-complete screen."
+- "Illustrate the empty states in our brand colours."
+- "Replace the emoji in this README's feature list with real icons."
+
+## Why
+
+The MCP server gives an agent the catalogue and no judgement. Left to itself:
+
+1. **Search returns one idea in many styles.** "settings" brings back a gradient app tile, then
+   line, flat and glyph gears from six contributors. Nothing keeps the next icon in the same set.
+2. **Ranking isn't taste.** "settings" ranks an iOS app tile first. In Unicons, "dashboard" is a
+   speedometer, not the grid you want in a sidebar. "delete" returns "Delete User" before the trash
+   can.
+3. **Downloads cost quota**, so an agent shouldn't download forty candidates while it's still
+   choosing.
+
+The `iconscout` skill fixes all three. It plans the concept list first, writes the lock
+(`contributors` + `styles`, the same filters `search_assets` takes), so every search after that
+returns different ideas from one set. It previews from free preview images and downloads only the
+set that survives.
+
+## Install
+
+### Claude Code
+
+```
+/plugin marketplace add Iconscout/agent-skills
+/plugin install iconscout@iconscout
+```
+
+That registers the skills and the IconScout MCP server. Approve the server, sign in when the
+browser opens, and ask for icons. `/mcp` signs in again later if needed.
+
+### OpenAI Codex
+
+```
+codex plugin marketplace add Iconscout/agent-skills
+```
+
+Then install **iconscout** from the plugin browser (`/plugins`). The plugin registers the server
+too: check with `codex mcp list` and sign in with `codex mcp login iconscout`. On an older Codex:
+
+```
+codex mcp add iconscout --url https://mcp.iconscout.com/mcp
+```
+
+### Cursor
+
+Import this repository as a team marketplace and install **iconscout**. Cursor finds the skills
+in `skills/` and the server in `mcp.json`. Click **Connect** on the server to sign in.
+
+### GitHub Copilot CLI
+
+```
+copilot plugin marketplace add Iconscout/agent-skills
+copilot plugin install iconscout@iconscout
+```
+
+In **VS Code**, run `Chat: Install Plugin From Source` and paste the repository URL.
+
+### Any agent, skills only
+
+```
+npx skills add Iconscout/agent-skills
+```
+
+This installs the skills but not the MCP server. Add the server to your client yourself
+(URL `https://mcp.iconscout.com/mcp`). Until you do, the skills will say the server isn't connected.
+
+## Connecting
+
+**Your IconScout account** (the default). Sign in once in the browser. Free assets download for
+anyone; premium assets need a plan that covers that asset type (an Icons plan covers Icons, a 3D Icons
+plan covers 3D Icons). Your account's download limits apply. Colour palettes and AI generation also use
+your account.
+
+**An IconScout API app** (for CI, build servers, anywhere nobody can sign in). Send the app's
+credentials as headers instead:
+
+```json
+{
+  "mcpServers": {
+    "iconscout": {
+      "type": "http",
+      "url": "https://mcp.iconscout.com/mcp",
+      "headers": { "Client-ID": "<your-client-id>", "Client-Secret": "<your-client-secret>" }
+    }
+  }
+}
+```
+
+Downloads then spend the API app's download credits, and premium assets need a paid API plan.
+Search, asset details, packs, styles, categories and file conversion work as usual. Palettes and
+AI generation need the account sign-in. Get keys at [iconscout.com/api](https://iconscout.com/api).
+
+## Licences
+
+Assets keep their own licence terms; this repository's Apache-2.0 licence covers the skills and
+manifests only. Some free assets require attribution when used under the free licence. The skill
+reads `attribution_required` and adds the credit, or picks an asset that doesn't need one.
+
+## What's inside
+
+```
+plugin.json                 Agent Plugins v1 manifest (the portable one)
+mcp.json                    the server, Agent Plugins v1 format (streamable-http)
+.mcp.json                   the same server, Claude format (http)
+.claude-plugin/             Claude Code manifest, marketplace and directory icon
+.codex-plugin/              Codex manifest
+.cursor-plugin/             Cursor manifest and marketplace
+.agents/plugins/            Agent Plugins marketplace entry
+skills/iconscout/           the core loop, the lock, rejection rules
+  references/STYLES.md      choosing a contributor and style, by context
+  references/VOCABULARY.md  concept → search term, with the traps
+  references/KITS.md        ready concept lists: app shell, tables, forms, landing, e-commerce, docs
+skills/iconscout-lottie/    Lottie Animations: when to animate, format by destination, embedding
+skills/iconscout-brand/     brand palettes and AI gap-filling
+scripts/validate.mjs        CI check: manifests agree, skills well formed
+```
+
+The four manifests describe one plugin, so `name`, `version` and `description` move together, and
+`mcp.json` and `.mcp.json` must point at the same URL. `node scripts/validate.mjs` checks both.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).

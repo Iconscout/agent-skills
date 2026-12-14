@@ -1,0 +1,30 @@
+{
+  "name": "iconscout",
+  "displayName": "IconScout",
+  "description": "IconScout Icons, Illustrations, 3D Icons and Lottie Animations for coding agents. Locks a project to one contributor and style so every asset matches, rejects the wrong metaphors search ranks first, previews before downloading, embeds Lottie Animations with the right format and playback, and recolours assets in the project's brand colours. Bundles the IconScout MCP server.",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "IconScout",
+    "url": "https://iconscout.com"
+  },
+  "homepage": "https://iconscout.com/mcp",
+  "privacyPolicyUrl": "https://iconscout.com/legal/privacy-policy",
+  "termsOfServiceUrl": "https://iconscout.com/legal/terms-of-use",
+  "supportUrl": "https://help.iconscout.com/hc/en-gb",
+  "documentationUrl": "https://github.com/Iconscout/agent-skills#readme",
+  "repository": "https://github.com/Iconscout/agent-skills",
+  "keywords": [
+    "iconscout",
+    "icons",
+    "illustrations",
+    "3d-icons",
+    "lottie-animations",
+    "lottie",
+    "unicons",
+    "svg",
+    "design",
+    "ui",
+    "mcp"
+  ]
+}
