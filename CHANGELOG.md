@@ -8,6 +8,16 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+### Fixed
+
+- **A new asset "in this pack's style" now follows that pack.** Asked for the 2027 3D Icon in a
+  named pack's style, the agent looked at the contributor's other, similar assets and generated a
+  generic image that matched nothing in the pack. `iconscout-brand` now treats the named pack as the
+  only source: it checks whether the pack already has the concept, picks the closest item (for
+  "2027", the pack's "2022" block) as `reference_image_url`, writes the prompt from what that
+  reference looks like, and compares the result with it. The `iconscout` skill's gap steps stay
+  inside a pack and point to the same procedure.
+
 ## [0.1.0] — 2026-12-14
 
 First release.
