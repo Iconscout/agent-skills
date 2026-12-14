@@ -62,6 +62,25 @@ function checkTop(changelog, version) {
   return problems
 }
 
+// GitHub shows a single newline in release notes as a line break, so join the lines the CHANGELOG
+// wraps at 100 columns: a line continues the one before it unless it starts a heading, a list item
+// or a code fence, or follows a blank line. Code blocks are left as they are.
+function unwrap(text) {
+  const out = []
+  let fenced = false
+  for (const line of text.split('\n')) {
+    const starts = /^\s*(#|[-*] |\d+\. |```|>|\|)/.test(line)
+    if (line.trimStart().startsWith('```')) fenced = !fenced
+    const prev = out[out.length - 1]
+    if (!fenced && !starts && line.trim() && prev && prev.trim() && !/^\s*(#|```|\|)/.test(prev)) {
+      out[out.length - 1] = `${prev} ${line.trim()}`
+    } else {
+      out.push(line)
+    }
+  }
+  return out.join('\n')
+}
+
 const readHead = (p) => readFileSync(join(root, p), 'utf8')
 const changelog = readHead('CHANGELOG.md')
 
@@ -100,7 +119,7 @@ if (mode === 'pr') {
     if (i === -1) die([`CHANGELOG.md has no entry for [${version}].`])
     const start = all[i].index + all[i].length
     const end = i + 1 < all.length ? all[i + 1].index : changelog.length
-    process.stdout.write(changelog.slice(start, end).trim() + '\n')
+    process.stdout.write(unwrap(changelog.slice(start, end).trim()) + '\n')
   }
 } else {
   die(['usage: check-changelog.mjs pr --base <sha> | tag --tag vX.Y.Z | notes --tag vX.Y.Z  [--today YYYY-MM-DD]'])
