@@ -1,0 +1,35 @@
+name: release
+
+# Pushing a v* tag releases that version. The run checks that the manifests and the top CHANGELOG
+# entry name the tag's version and that the entry carries the day of the push (UTC), then creates
+# the GitHub Release with that entry as its notes. If a check fails, no release is made: delete the
+# tag (`git push origin :refs/tags/vX.Y.Z`), fix CHANGELOG.md through a PR, and tag again.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - run: node scripts/check-changelog.mjs tag --tag "$TAG"
+        env:
+          TAG: ${{ github.ref_name }}
+      - name: Create the GitHub Release
+        run: |
+          node scripts/check-changelog.mjs notes --tag "$TAG" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
