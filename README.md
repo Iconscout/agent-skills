@@ -137,10 +137,30 @@ skills/iconscout/           the core loop, the lock, rejection rules
 skills/iconscout-lottie/    Lottie Animations: when to animate, format by destination, embedding
 skills/iconscout-brand/     brand palettes and AI gap-filling
 scripts/validate.mjs        CI check: manifests agree, skills well formed
+scripts/check-changelog.mjs CI and release check: the version and its dated CHANGELOG entry agree
+scripts/bump.mjs            sets the version everywhere and dates the CHANGELOG entry
 ```
 
 The four manifests describe one plugin, so `name`, `version` and `description` move together, and
 `mcp.json` and `.mcp.json` must point at the same URL. `node scripts/validate.mjs` checks both.
+
+## Releases
+
+Each release is a `vX.Y.Z` tag with a [GitHub Release](https://github.com/Iconscout/agent-skills/releases)
+whose notes are its [CHANGELOG](CHANGELOG.md) entry. Versions follow SemVer: a new skill or a new
+rule is a minor version, a wording fix is a patch. Clients that installed the plugin from the
+marketplace pick up a new version when its manifests change (`/plugin update` in Claude Code).
+
+To cut one:
+
+1. In every PR, write the change under `## [Unreleased]` in `CHANGELOG.md`.
+2. On release day, run `node scripts/bump.mjs 0.2.0` in a PR. It sets the version in all four
+   manifests and turns `## [Unreleased]` into `## [0.2.0] — <today>`. CI fails a PR that changes
+   the version without its dated entry.
+3. Merge it the same day, then tag: `git tag v0.2.0 origin/main && git push origin v0.2.0`.
+   The `release` workflow checks the tag against the manifests and the entry's date (UTC), and only
+   then creates the GitHub Release. If it fails, no release exists: delete the tag
+   (`git push origin :refs/tags/v0.2.0`), fix the entry in a PR, and tag again.
 
 ## Licence
 
