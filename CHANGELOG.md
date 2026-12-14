@@ -8,6 +8,8 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-14
+
 ### Fixed
 
 - **A new asset "in this pack's style" now follows that pack.** Asked for the 2027 3D Icon in a
