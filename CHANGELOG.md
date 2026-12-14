@@ -17,6 +17,8 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
   "2027", the pack's "2022" block) as `reference_image_url`, writes the prompt from what that
   reference looks like, and compares the result with it. The `iconscout` skill's gap steps stay
   inside a pack and point to the same procedure.
+- **Release notes no longer break mid-sentence.** GitHub shows each newline in a release body as a
+  line break, so the notes step now joins the lines this file wraps.
 
 ## [0.1.0] — 2026-12-14
 
