@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "iconscout",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "IconScout Icons, Illustrations, 3D Icons and Lottie Animations for coding agents. Locks a project to one contributor and style so every asset matches, rejects the wrong metaphors search ranks first, previews before downloading, embeds Lottie Animations with the right format and playback, and recolours assets in the project's brand colours. Bundles the IconScout MCP server.",
   "author": {
     "name": "IconScout",
