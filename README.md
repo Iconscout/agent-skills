@@ -14,7 +14,7 @@ it is the whole setup: sign in to IconScout in the browser on first use.
 |---|---|
 | `iconscout` | Lists every icon a screen needs before searching, locks the project to one contributor and style in `iconscout.json`, filters every search by that lock, rejects the wrong metaphors search ranks first, previews on a contact sheet, and downloads only the approved set. Covers Icons, Illustrations and 3D Icons. |
 | `iconscout-lottie` | Decides whether a slot should move at all, keeps one Lottie Animation set per project, picks dotLottie, JSON, GIF or MP4 for where it plays, and embeds it with reduced-motion support. |
-| `iconscout-brand` | Puts Icons, Illustrations and Lottie Animations in the project's brand colours with a saved palette, and fills gaps in a set with IconScout AI. |
+| `iconscout-brand` | Puts Icons, Illustrations and Lottie Animations in the project's brand colours with a saved colour palette, previews them recoloured and downloads them recoloured. |
 
 Ask in plain words. The skills trigger by what you ask for, so you don't need to name them.
 
@@ -62,7 +62,7 @@ Then install **iconscout** from the plugin browser (`/plugins`). The plugin regi
 too: check with `codex mcp list` and sign in with `codex mcp login iconscout`. On an older Codex:
 
 ```
-codex mcp add iconscout --url https://mcp.iconscout.com/mcp
+codex mcp add iconscout --url https://mcp.iconscout.com/mcp/directory
 ```
 
 ### Cursor
@@ -86,14 +86,13 @@ npx skills add Iconscout/agent-skills
 ```
 
 This installs the skills but not the MCP server. Add the server to your client yourself
-(URL `https://mcp.iconscout.com/mcp`). Until you do, the skills will say the server isn't connected.
+(URL `https://mcp.iconscout.com/mcp/directory`). Until you do, the skills will say the server isn't connected.
 
 ## Connecting
 
 **Your IconScout account** (the default). Sign in once in the browser. Free assets download for
 anyone; premium assets need a plan that covers that asset type (an Icons plan covers Icons, a 3D Icons
-plan covers 3D Icons). Your account's download limits apply. Colour palettes and AI generation also use
-your account.
+plan covers 3D Icons). Your account's download limits apply. Colour palettes also use your account.
 
 **An IconScout API app** (for CI, build servers, anywhere nobody can sign in). Send the app's
 credentials as headers instead:
@@ -103,7 +102,7 @@ credentials as headers instead:
   "mcpServers": {
     "iconscout": {
       "type": "http",
-      "url": "https://mcp.iconscout.com/mcp",
+      "url": "https://mcp.iconscout.com/mcp/directory",
       "headers": { "Client-ID": "<your-client-id>", "Client-Secret": "<your-client-secret>" }
     }
   }
@@ -111,8 +110,30 @@ credentials as headers instead:
 ```
 
 Downloads then spend the API app's download credits, and premium assets need a paid API plan.
-Search, asset details, packs, styles, categories and file conversion work as usual. Palettes and
-AI generation need the account sign-in. Get keys at [iconscout.com/api](https://iconscout.com/api).
+Search, asset details, packs, styles, categories and file conversion work as usual. Palettes need
+the account sign-in. Get keys at [iconscout.com/api](https://iconscout.com/api).
+
+## What the tools can change, and what they send
+
+The bundled server can read the IconScout catalogue and your account's palettes. These actions
+change something, and the skills ask before each download:
+
+- **Download:** `download_asset` fetches a file you approve. It counts toward your IconScout
+  download limits, or the API app's download credits when connected with API keys.
+- **Convert:** `convert_file` converts an IconScout asset (which counts as a download) or a file you
+  give it, inline or at a public URL.
+- **Save palette:** `save_brand_palette` creates or edits a colour palette in your IconScout account.
+- **Delete palette:** `delete_brand_palette` permanently deletes a colour palette you saved.
+
+No tool makes a payment, publishes anything, sends messages to other people or changes who can
+access your account. The server doesn't generate images, video or audio with AI.
+
+**Data.** Tools receive only what a request needs, such as a search term, an asset slug or palette
+colours. The server doesn't collect your conversation, its history or a summary of it. Tool use
+and clicks in the results grid are recorded as product analytics. If you search by image in the
+grid, that image is sent to IconScout. If you press like or dislike in the grid, your rating, the
+search it refers to, the name of the app you use and any comment you type are sent to IconScout.
+See the [privacy policy](https://iconscout.com/legal/privacy-policy).
 
 ## Licences
 
@@ -135,7 +156,7 @@ skills/iconscout/           the core loop, the lock, rejection rules
   references/VOCABULARY.md  concept → search term, with the traps
   references/KITS.md        ready concept lists: app shell, tables, forms, landing, e-commerce, docs
 skills/iconscout-lottie/    Lottie Animations: when to animate, format by destination, embedding
-skills/iconscout-brand/     brand palettes and AI gap-filling
+skills/iconscout-brand/     brand colour palettes
 scripts/validate.mjs        CI check: manifests agree, skills well formed
 scripts/check-changelog.mjs CI and release check: the version and its dated CHANGELOG entry agree
 scripts/bump.mjs            sets the version everywhere and dates the CHANGELOG entry

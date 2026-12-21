@@ -3,7 +3,7 @@
   "mcpServers": {
     "iconscout": {
       "type": "streamable-http",
-      "url": "https://mcp.iconscout.com/mcp"
+      "url": "https://mcp.iconscout.com/mcp/directory"
     }
   }
 }

@@ -2,7 +2,7 @@
   "name": "iconscout",
   "description": "IconScout agent skills",
   "owner": {
-    "name": "IconScout",
+    "name": "Design Barn Inc.",
     "url": "https://github.com/Iconscout/agent-skills"
   },
   "plugins": [

@@ -8,6 +8,23 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+### Changed
+
+- **The plugin connects to `https://mcp.iconscout.com/mcp/directory`**, the build of the IconScout
+  MCP server made for directory listings: no AI generation tools, plain tool descriptions, and
+  feedback sent only from the results grid's like and dislike buttons. Search, downloads,
+  conversion and palettes work as before.
+- **The author is Design Barn Inc.**, the company behind IconScout, in every manifest.
+- **The README says what the tools can change and what they send:** downloads, conversion, saving
+  and deleting palettes, analytics and grid feedback.
+
+### Removed
+
+- **AI generation.** `iconscout-brand` no longer makes a new asset in a set's style, and the
+  `iconscout` skill's gap steps no longer offer to generate one: they try a synonym, related assets,
+  one matching asset from another contributor with the user's agreement, and otherwise say which
+  concepts the set doesn't cover.
+
 ## [0.1.1] — 2026-12-14
 
 ### Fixed
