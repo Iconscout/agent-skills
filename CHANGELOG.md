@@ -8,6 +8,8 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-21
+
 ### Changed
 
 - **The plugin connects to `https://mcp.iconscout.com/mcp/directory`**, the build of the IconScout
