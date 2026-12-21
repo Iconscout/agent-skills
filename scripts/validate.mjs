@@ -39,6 +39,10 @@ for (const path of ['.claude-plugin/marketplace.json', '.cursor-plugin/marketpla
   if (entry.name !== base.name) fail(`${path}: plugin name differs from plugin.json`)
   if (entry.description !== base.description) fail(`${path}: description differs from plugin.json`)
 }
+// The Codex marketplace entry carries no description, only the plugin's name.
+if (json('.agents/plugins/marketplace.json').plugins?.[0]?.name !== base.name) {
+  fail('.agents/plugins/marketplace.json: plugin name differs from plugin.json')
+}
 
 // 2. Both MCP files declare the same server at the same URL.
 const v1 = json('mcp.json').mcpServers ?? {}
