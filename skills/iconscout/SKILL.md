@@ -154,11 +154,9 @@ Two or three concepts out of forty are often missing from any one set. In order:
 1. Try one synonym from `references/VOCABULARY.md`.
 2. `list_related_assets(slug)` on the nearest match, keeping only results from the same
    contributor. If the lock is a pack, or the user named one, skip this: stay inside the pack.
-3. Generate one in the set's style. Follow "Making a new asset in a set's style" in the
-   `iconscout-brand` skill: one item from the set as `reference_image_url`, a prompt that names
-   what the reference looks like, and the user picks the model. It costs AI credits, so ask first.
-4. Only then, and only with the user's agreement, take one icon from another contributor with the
+3. Only then, and only with the user's agreement, take one icon from another contributor with the
    same style and grid, and record it in `items` with its own `contributor`.
+4. If nothing fits, say which concepts the set doesn't cover rather than forcing a poor match.
 
 ## Illustrations and 3D Icons
 
