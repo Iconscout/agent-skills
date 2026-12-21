@@ -88,6 +88,10 @@ npx skills add Iconscout/agent-skills
 This installs the skills but not the MCP server. Add the server to your client yourself
 (URL `https://mcp.iconscout.com/mcp/directory`). Until you do, the skills will say the server isn't connected.
 
+The plugin's server has no AI generation tools. To use IconScout's AI generation as well, add
+`https://mcp.iconscout.com/mcp` to your client yourself. That server also has search, downloads and
+palettes, so you only need one of the two.
+
 ## Connecting
 
 **Your IconScout account** (the default). Sign in once in the browser. Free assets download for
@@ -124,6 +128,8 @@ change something, and the skills ask before each download:
   give it, inline or at a public URL.
 - **Save palette:** `save_brand_palette` creates or edits a colour palette in your IconScout account.
 - **Delete palette:** `delete_brand_palette` permanently deletes a colour palette you saved.
+- **Apply palette (in the grid):** applying a palette to results in the grid the first time starts
+  your account's palette trial.
 
 No tool makes a payment, publishes anything, sends messages to other people or changes who can
 access your account. The server doesn't generate images, video or audio with AI.
