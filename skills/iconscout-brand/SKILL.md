@@ -31,8 +31,8 @@ If the tool says access is missing, relay its message as worded.
 5. **Preview recoloured.** Run the same filtered searches as the `iconscout` skill with
    `brand_palette_id` added. In clients that show the grid, it opens recoloured. Check contrast
    against the background the assets will sit on, especially for the lightest colour.
-6. **Download recoloured:** `download_asset(slug, format, brand_palette_id=<id>)`. It uses download
-   quota like any download, so ask first and wait for a yes.
+6. **Download recoloured:** `download_asset(slug, format, brand_palette_id=<id>)`. It counts as a
+   download like any other, so ask first and wait for a yes.
 
 ## Gotchas
 

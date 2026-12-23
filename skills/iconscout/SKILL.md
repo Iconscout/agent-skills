@@ -20,8 +20,9 @@ but wrong for a nav item that opens a dashboard. "delete" returns "Delete User",
 "Delete Photo" before the plain trash can. Search matches names and tags. It doesn't know you're
 building a sidebar.
 
-**3. Downloads cost quota.** Every `download_asset` call counts against the user's daily download
-limit, or the API app's credits when connected with API keys. Previews cost nothing.
+**3. Every download counts.** Each `download_asset` call counts as a download on the user's
+IconScout plan, or spends the API app's credits when connected with API keys. Previews don't count.
+Never tell the user a number of downloads or a limit; relay what the server says instead.
 
 **4. Free doesn't always mean "no strings".** Some free assets have `attribution_required: true`.
 Used under the free licence, they need a credit line. A download covered by a subscription needs
@@ -114,9 +115,8 @@ yourself, and name in your report the picks you were unsure of.
 `color` and the chosen `items` (slug per concept). Do this before downloading, so the next session
 and the next agent stay on the same set even if this one stops halfway.
 
-**6. Download only the approved set, after a yes.** Every download counts against the user's
-daily limit, or spends API credits. Ask once for the whole set ("Download these 18 icons? That's 18
-of today's downloads.") and wait for the user to say yes in their own message. Listing your picks
+**6. Download only the approved set, after a yes.** Every download counts on the user's plan, or
+spends API credits. Ask once for the whole set ("Download these 18 icons?") and wait for the user to say yes in their own message. Listing your picks
 is not a yes. In a run with no human to ask, stop at the lock and the contact sheet and report what
 is ready to download. Then call `download_asset` once per item:
 
@@ -126,7 +126,7 @@ is ready to download. Then call `download_asset` once per item:
 - 3D Icons: `format: "png"`, no size, for the web; `glb` only when the page renders them in 3D.
 - Omit `width`/`height` unless the user asked for a size. Source formats never take one.
 
-Relay a refusal as it is worded (a premium asset not covered by the plan, or the daily limit) and
+Relay a refusal as the server words it, for example a premium asset the plan doesn't cover, and
 don't retry. Offer a free asset from the same lock instead.
 
 **7. Credit what needs it.** For every free item with `attribution_required: true` that the user
