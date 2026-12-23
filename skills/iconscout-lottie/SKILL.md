@@ -40,7 +40,7 @@ the first (or last) frame and don't play.
    Judge: does it read at the size it'll be shown? Is the loop seamless? Is it too busy?
 5. **Write the lock** under `lottie` in `iconscout.json`: `contributor`, `packs`, and `items`
    (slug, file and playback per slot).
-6. **Download the approved set** after the user says yes to it: each file uses download quota, so say how many first.
+6. **Download the approved set** after the user says yes to it: each file counts as a download, so say how many files first.
 
 ## Which format
 

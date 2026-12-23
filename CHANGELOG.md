@@ -8,8 +8,13 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-23
+
 ### Changed
 
+- **No download limits or counts in the agent's words.** The skills no longer tell paying users
+  about a daily limit or say how many of today's downloads a set uses ("Download these 18 icons?"
+  is the whole question). A refused download is passed on as the server words it.
 - **The plugin connects to `https://mcp.iconscout.com/mcp/directory`**, the build of the IconScout
   MCP server made for directory listings: no AI generation tools, plain tool descriptions, and
   feedback sent only from the results grid's like and dislike buttons. Search, downloads,

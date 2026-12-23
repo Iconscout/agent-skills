@@ -32,8 +32,8 @@ The MCP server gives an agent the catalogue and no judgement. Left to itself:
 2. **Ranking isn't taste.** "settings" ranks an iOS app tile first. In Unicons, "dashboard" is a
    speedometer, not the grid you want in a sidebar. "delete" returns "Delete User" before the trash
    can.
-3. **Downloads cost quota**, so an agent shouldn't download forty candidates while it's still
-   choosing.
+3. **Every download counts on your plan**, so an agent shouldn't download forty candidates
+   while it's still choosing.
 
 The `iconscout` skill fixes all three. It plans the concept list first, writes the lock
 (`contributors` + `styles`, the same filters `search_assets` takes), so every search after that
@@ -96,7 +96,7 @@ palettes, so you only need one of the two.
 
 **Your IconScout account** (the default). Sign in once in the browser. Free assets download for
 anyone; premium assets need a plan that covers that asset type (an Icons plan covers Icons, a 3D Icons
-plan covers 3D Icons). Your account's download limits apply. Colour palettes also use your account.
+plan covers 3D Icons). Downloads follow your plan's rules. Colour palettes also use your account.
 
 **An IconScout API app** (for CI, build servers, anywhere nobody can sign in). Send the app's
 credentials as headers instead:
@@ -122,8 +122,8 @@ the account sign-in. Get keys at [iconscout.com/api](https://iconscout.com/api).
 The bundled server can read the IconScout catalogue and your account's palettes. These actions
 change something, and the skills ask before each download:
 
-- **Download:** `download_asset` fetches a file you approve. It counts toward your IconScout
-  download limits, or the API app's download credits when connected with API keys.
+- **Download:** `download_asset` fetches a file you approve. It counts as a download on your
+  IconScout plan, or spends the API app's download credits when connected with API keys.
 - **Convert:** `convert_file` converts an IconScout asset (which counts as a download) or a file you
   give it, inline or at a public URL.
 - **Save palette:** `save_brand_palette` creates or edits a colour palette in your IconScout account.
