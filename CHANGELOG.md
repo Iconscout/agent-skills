@@ -8,7 +8,7 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
-## [0.2.0] — 2026-12-21
+## [0.2.0] — 2026-12-23
 
 ### Changed
 
