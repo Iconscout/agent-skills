@@ -8,6 +8,9 @@ and a trash can from a third set. With them, the whole project stays on **one co
 Ships as a plugin that bundles the [IconScout MCP server](https://iconscout.com/mcp). Installing
 it is the whole setup: sign in to IconScout in the browser on first use.
 
+Read the [agent skills docs](https://docs.iconscout.com/docs/mcp/agent-skills) for guides to each skill, and
+[MCP troubleshooting](https://docs.iconscout.com/docs/mcp/troubleshooting) if the server won't connect.
+
 ## Skills
 
 | Skill | What it does |

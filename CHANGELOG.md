@@ -8,6 +8,10 @@ Write each change under `## [Unreleased]`; `node scripts/bump.mjs X.Y.Z` turns i
 
 ## [Unreleased]
 
+### Added
+
+- README links to the agent skills guides and MCP troubleshooting on docs.iconscout.com.
+
 ## [0.2.0] — 2026-12-23
 
 ### Changed
